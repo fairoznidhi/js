@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Promises</title>
+    <style>
+        .value{
+            background-color: black;
+            color: white;
+            width: 50%;
+        }
+  </style>
+</head>
+<body>
+    <button onclick="askForName()">Click me</button>
+    <div id="greeting"></div>
+
+    <div class="value">
+        <p>window.prompt() : This function is used to gather information from the user, and it halts execution of our code .</p>
+        <p>Notice that while the prompt is open, the page is totally unresponsive? You can't scroll, click any links, or select any text! The JavaScript thread is busy waiting for us to provide a value so that it can finish running that code. While it’s waiting, it can’t do anything else, and so the browser locks down the UI.</p>
+        <p>Other languages have multiple threads, and so it's no big deal if one of them gets preoccupied for a while. In JavaScript, though, we only have the one, and it’s used for everything: handling events, managing network requests, updating the UI, etc.</p>
+    </div>
+</body>
+<script>
+    function askForName(){
+        const name=window.prompt('What is your name?');
+        const elem=document.querySelector('#greeting');
+        elem.innerText=`Hi ${name}`
+    }
+</script>
+</html>
